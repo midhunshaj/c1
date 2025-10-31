@@ -1,0 +1,75 @@
+#include <stdio.h> 
+#define MAX 100 
+void readPolynomial(int poly[][2], int terms) { 
+    printf("Enter terms as: coefficient exponent\n"); 
+    for (int i = 0; i < terms; i++) { 
+        printf("Term %d: ", i + 1); 
+        scanf("%d %d", &poly[i][0], &poly[i][1]); 
+    } 
+} 
+void displayPolynomial(int poly[][2], int terms) { 
+    for (int i = 0; i < terms; i++) { 
+        printf("%dx^%d", poly[i][0], poly[i][1]); 
+        if (i != terms - 1 && poly[i + 1][0] >= 0) 
+            printf(" + "); 
+    } 
+    printf("\n"); 
+} 
+ 
+int addPolynomials(int a[][2], int m, int b[][2], int n, int c[][2]) { 
+    int i = 0, j = 0, k = 0; 
+    while (i < m && j < n) { 
+        if (a[i][1] == b[j][1]) { 
+            int coeff = a[i][0] + b[j][0]; 
+            if (coeff != 0) { 
+                c[k][0] = coeff; 
+                c[k][1] = a[i][1]; 
+                k++; 
+            } 
+            i++; 
+            j++; 
+        } else if (a[i][1] > b[j][1]) { 
+            c[k][0] = a[i][0]; 
+            c[k][1] = a[i][1]; 
+            i++; 
+            k++; 
+        } else { 
+            c[k][0] = b[j][0]; 
+            c[k][1] = b[j][1]; 
+            j++; 
+            k++; 
+        } 
+    } 
+    while (i < m) { 
+        c[k][0] = a[i][0]; 
+        c[k][1] = a[i][1]; 
+        i++; 
+        k++; 
+    } 
+    while (j < n) { 
+        c[k][0] = b[j][0]; 
+        c[k][1] = b[j][1]; 
+        j++; 
+        k++; 
+    } 
+    return k; // number of terms in result 
+} 
+int main() { 
+    int a[MAX][2], b[MAX][2], c[MAX][2]; 
+    int m, n, k; 
+    printf("Enter number of terms in first polynomial: "); 
+    scanf("%d", &m); 
+    readPolynomial(a, m); 
+ 
+    printf("Enter number of terms in second polynomial: "); 
+    scanf("%d", &n); 
+    readPolynomial(b, n); 
+    printf("\nFirst Polynomial: "); 
+    displayPolynomial(a, m); 
+    printf("Second Polynomial: "); 
+displayPolynomial(b, n); 
+k = addPolynomials(a, m, b, n, c); 
+printf("Sum of Polynomials: "); 
+displayPolynomial(c, k); 
+return 0; 
+}

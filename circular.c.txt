@@ -1,0 +1,98 @@
+#include <stdio.h> 
+#include <stdlib.h> 
+#define MAX 6 
+int queue[MAX], front=-1, rear=-1, count=0; 
+ 
+void enqueue(int); 
+int dequeue(); 
+void display(); 
+ 
+int main() 
+{ 
+    int ch, item; 
+    for(;;) 
+    { 
+        printf("\n**CIRCULAR QUEUE OPERATIONS**\n"); 
+        printf("1. Insert an element (Enqueue)\n2. Delete an element (Dequeue)\n3. Display the 
+queue\n4. Exit\n"); 
+        printf("Enter the option from 1 to 4:- "); 
+        scanf("%d",&ch); 
+        switch(ch) 
+        { 
+            case 1: 
+                printf("Enter an element to insert to the queue:- "); 
+                scanf("%d",&item); 
+                enqueue(item); 
+                break; 
+            case 2: 
+                printf("Deleting an element from the queue:- \n"); 
+                dequeue(); 
+                break; 
+            case 3: 
+                printf("Displaying the queue:- \n"); 
+                display(); 
+                break; 
+            case 4: 
+                printf("Exiting"); 
+                exit(0); 
+        } 
+    } 
+} 
+ 
+void enqueue(int item) 
+{ 
+    if((front==-1)&&(rear==-1)) 
+    { 
+        front=0; 
+        rear=0; 
+        queue[rear]=item; 
+        printf("Inserted the element %d to the queue.\n",item); 
+    } 
+    else if(((rear+1)%MAX)==front) 
+    { 
+        printf("The queue is overflow.\n"); 
+    } 
+    else 
+    { 
+        rear=(rear+1)%MAX; 
+        queue[rear]=item; 
+        printf("Inserted the element %d to the queue.\n",item); 
+    } 
+} 
+ 
+int dequeue() 
+{ 
+    if((front==-1)&&(rear==-1)) 
+    { 
+        printf("The queue is underflow.\n"); 
+    } 
+    else if(front==rear) 
+    { 
+        printf("Deleting the element %d from the queue.\n",queue[front]); 
+        front=-1; 
+        rear=-1; 
+        printf("Successfully deleted"); 
+    } 
+    else 
+    { 
+        printf("Deleting the element %d from the queue.\n",queue[front]); 
+        front=(front+1)%MAX; 
+    } 
+} 
+ 
+void display() 
+{ 
+    if((front==-1)&&(rear==-1)) 
+    { 
+        printf("The queue is underflow.\n"); 
+    } 
+    else 
+    { 
+        printf("The elements are:- \t"); 
+        for(int i=0;i<=rear;i++) 
+        { 
+            printf("%d\t",queue[i]); 
+        } 
+        printf("\n"); 
+    } 
+}
